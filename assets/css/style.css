@@ -84,7 +84,6 @@ main {
   margin: 0 auto;
   padding: var(--spacing-xl) var(--spacing-md);
   scroll-margin-top: 6rem;
-
 }
 
 .buttons-container {
@@ -131,4 +130,14 @@ main {
   background-color: var(--purple-500);
   color: var(--white);
   transform: translateY(-0.25rem);
+}
+
+/* Modificador para botões pequenos (usado em projetos) */
+.botao.botao-sm,
+.botao-outline.botao-sm {
+  min-width: 6rem;
+  padding: 0.25rem var(--spacing-sm);
+  border-radius: 0.125rem;
+  border-radius: 0.25rem;
+  font-size: var(--text-sm);
 }
