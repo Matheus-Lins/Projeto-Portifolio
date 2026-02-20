@@ -188,4 +188,63 @@ header a:hover{
   padding: var(--spacing-xs);
 }
 
+.hero-container {
+  display:flex;
+  align-items: center;
+  gap: var(--spacing-2xl);
+  min-height: calc(100vh - 5rem);
+}
 
+.hero-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.hero-content span {
+  font-size: var(--text-x1);
+  font-weight: 700;
+}
+
+.hero-content h1 {
+  font-size: var(--text-43xl);
+  font-weight: 700;
+}
+
+.hero-content p,
+.about-content p,
+.contact-info p{
+  font-size: var(--text-lg);
+  color: var(--gray-400);
+}
+
+.hero-image {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+}
+
+.hero-image img{
+  width: 100%;
+  max-width: 100%;
+  border-radius: var(--radius-xl);
+}
+
+/* animação flutuante */
+@keyframes float{
+  0%
+  100%{
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-1.25rem);
+   
+  }
+
+}
+
+.float-animation{
+  animation: float 23s ease-in-out infinite;
+}
