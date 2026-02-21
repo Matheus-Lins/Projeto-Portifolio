@@ -273,7 +273,7 @@ header a:hover{
 .projects-container h2,
 .contact-info h2 {
   margin-bottom: var(--spacing-md);
-  font-size: var(--text-3x1);
+  font-size: var(--text-3xl);
   font-weight: 700;
   color: var(--purple-800);
 }
