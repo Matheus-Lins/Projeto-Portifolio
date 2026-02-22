@@ -1,6 +1,9 @@
 // Seletor da Seção About (section)
 const about = document.querySelector("#about");
 
+// Seletor da Seção Projects (Carrossel)
+const swiperWrapper = document.querySelector('.swiper-wrapper');
+
 // Função para buscar os dados do Perfil do GitHub
 async function getAboutGitHub() {
   try {
@@ -57,3 +60,91 @@ async function getAboutGitHub() {
 
 // Executar a função ao carregar o script
 getAboutGitHub();
+
+// Função para buscar os dados dos Projetos (repositórios públicos) do GitHub
+async function getProjectsGitHub() {
+  try {
+    const resposta = await fetch('https://api.github.com/users/Matheus-Lins/repos?sort=updated&per_page=6');
+    const repositorios = await resposta.json();
+
+    swiperWrapper.innerHTML = '';
+
+    // Cores e ícones das linguagens
+    const linguagens = {
+      'JavaScript': { icone: 'javascript' },
+      'TypeScript': { icone: 'typescript' },
+      'Python': { icone: 'python' },
+      'Java': { icone: 'java' },
+      'HTML': { icone: 'html' },
+      'CSS': { icone: 'css' },
+      'PHP': { icone: 'php' },
+      'C#': { icone: 'csharp' },
+      'Go': { icone: 'go' },
+      'Kotlin': { icone: 'kotlin' },
+      'Swift': { icone: 'swift' },
+    };
+
+    repositorios.forEach(repositorio => {
+      const linguagemExibir = repositorio.language || 'GitHub';
+      const config = linguagens[repositorio.language] || { icone: 'github' };
+      const urlIcone = `./assets/icons/languages/${config.icone}.svg`;
+
+      const nomeFormatado = repositorio.name
+        .replace(/[-_]/g, ' ')
+        .replace(/[^\-A-Za-z0-9\s]/g, '')
+        .toUpperCase();
+
+      const descricao = repositorio.description
+        ? (repositorio.description.length > 100 ? repositorio.description.substring(0, 97) + '...' : repositorio.description)
+        : 'Projeto desenvolvido no GitHub';
+
+      // tags
+      const tags = repositorio.topics?.length > 0
+        ? repositorio.topics.slice(0, 3).map(topic => `<span class="tag">${topic}</span>`).join('')
+        : `<span class="tag">${linguagemExibir}</span>`;
+
+      // Botões de ação
+      const botoesAcao = `
+        <div class="project-buttons">
+          <a href="${repositorio.html_url}" target="_blank" class="botao botao-sm">
+            GitHub
+          </a>
+          ${repositorio.homepage ?
+            `<a href="${repositorio.homepage}" target="_blank" class="botao-outline botao-sm">
+              Deploy
+            </a>` :
+            ''}
+        </div>
+      `;
+
+      swiperWrapper.innerHTML += `
+        <div class="swiper-slide">
+          <article class="project-card">
+            
+            <div class="project-image">
+              <img src="${urlIcone}"
+                alt="Ícone de ${linguagemExibir}"
+                onerror="this.onerror=null; this.src='./assets/icons/languages/github.svg';">
+            </div>
+
+            <div class="project-content">
+              <h3>${nomeFormatado}</h3>
+              <p>${descricao}</p>
+              <div class="project-tags">${tags}</div>
+              ${botoesAcao}
+            </div>
+
+          </article>
+        </div>
+      `;
+    });
+
+    iniciarSwiper();
+
+  } catch (error) {
+    console.error('Erro ao buscar repositórios:', error);
+  }
+}
+
+// Executar a função ao carregar o script
+getProjectsGitHub();
