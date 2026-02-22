@@ -148,3 +148,57 @@ async function getProjectsGitHub() {
 
 // Executar a função ao carregar o script
 getProjectsGitHub();
+
+// Função de inicialização do Carrossel - Swiper
+function iniciarSwiper() {
+    new Swiper('.projects-swiper', {
+        slidesPerView: 1,
+        slidesPerGroup: 1,
+        spaceBetween: 24,
+        centeredSlides: false,
+        loop: true,
+        watchOverflow: true,
+
+        breakpoints: {
+            0: {
+                slidesPerView: 1,
+                slidesPerGroup: 1,
+                spaceBetween: 40,
+                centeredSlides: false,
+            },
+            769: {
+                slidesPerView: 2,
+                slidesPerGroup: 2,
+                spaceBetween: 40,
+                centeredSlides: false,
+            },
+            1025: {
+                slidesPerView: 3,
+                slidesPerGroup: 3,
+                spaceBetween: 54,
+                centeredSlides: false,
+            },
+        },
+
+        navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+        },
+
+        pagination: {
+            el: '.swiper-pagination',
+            clickable: true,
+            dynamicBullets: true,
+        },
+
+        autoplay: {
+            delay: 5000,
+            pauseOnMouseEnter: true,
+            disableOnInteraction: false,
+        },
+
+        grabCursor: true,
+        slidesOffsetBefore: 0,
+        slideOffsetAfter: 0,
+    });
+}
