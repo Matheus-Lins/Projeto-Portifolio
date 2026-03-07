@@ -2,10 +2,10 @@
 const about = document.querySelector("#about");
 
 // Seletor da Seção Projects (Carrossel)
-const swiperWrapper = document.querySelector('.swiper-wrapper');
+const swiperWrapper = document.querySelector(".swiper-wrapper");
 
 // Seletor do Formulário
-const formulario = document.querySelector('#formulario');
+const formulario = document.querySelector("#formulario");
 
 // Regex de validação do e-mail
 const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
@@ -13,7 +13,7 @@ const emailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
 // Função para buscar os dados do Perfil do GitHub
 async function getAboutGitHub() {
   try {
-    const resposta = await fetch('https://api.github.com/users/Matheus-Lins');
+    const resposta = await fetch("https://api.github.com/users/Matheus-Lins");
     const perfil = await resposta.json();
 
     about.innerHTML = `
@@ -25,17 +25,11 @@ async function getAboutGitHub() {
         <h2>Sobre mim</h2>
 
         <p>
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-          Dicta assumenda, quasi sit reiciendis nihil ea id in facilis
-          dolorum voluptatem asperiores perferendis obcaecati excepturi,
-          quo optio est quis magni.
+Meu nome é Matheus, tenho 20 anos e sou um desenvolvedor em início de carreira. Minha jornada na tecnologia começou em 2021, quando fiz o curso técnico de Informática integrado ao ensino médio.
         </p>
 
         <p>
-          Lorem, ipsum dolor sit amet consectetur adipisicing elit.
-          Dicta assumenda, quasi sit reiciendis nihil ea id in facilis
-          dolorum voluptatem asperiores perferendis obcaecati excepturi,
-          quo optio est quis magni.
+Hoje eu estou participando do programa Full Stack JavaScript da Generation, onde estou aprimorando toda a base que construí no curso técnico. Nesse programa venho aprendendo tecnologias essenciais como TypeScript, Node, frameworks Nest e React, bancos de dados relacionais e versionamento dos projetos com Git.
         </p>
 
         <div class="about-buttons-data">
@@ -58,9 +52,8 @@ async function getAboutGitHub() {
         </div>
       </article>
     `;
-
   } catch (error) {
-    console.error('Erro ao buscar dados do GitHub:', error);
+    console.error("Erro ao buscar dados do GitHub:", error);
   }
 }
 
@@ -70,56 +63,68 @@ getAboutGitHub();
 // Função para buscar os dados dos Projetos (repositórios públicos) do GitHub
 async function getProjectsGitHub() {
   try {
-    const resposta = await fetch('https://api.github.com/users/Matheus-Lins/repos?sort=updated&per_page=6');
+    const resposta = await fetch(
+      "https://api.github.com/users/Matheus-Lins/repos?sort=updated&per_page=6"
+    );
     const repositorios = await resposta.json();
 
-    swiperWrapper.innerHTML = '';
+    swiperWrapper.innerHTML = "";
 
     // Cores e ícones das linguagens
     const linguagens = {
-      'JavaScript': { icone: 'javascript' },
-      'TypeScript': { icone: 'typescript' },
-      'Python': { icone: 'python' },
-      'Java': { icone: 'java' },
-      'HTML': { icone: 'html' },
-      'CSS': { icone: 'css' },
-      'PHP': { icone: 'php' },
-      'C#': { icone: 'csharp' },
-      'Go': { icone: 'go' },
-      'Kotlin': { icone: 'kotlin' },
-      'Swift': { icone: 'swift' },
+      JavaScript: { icone: "javascript" },
+      TypeScript: { icone: "typescript" },
+      Python: { icone: "python" },
+      Java: { icone: "java" },
+      HTML: { icone: "html" },
+      CSS: { icone: "css" },
+      PHP: { icone: "php" },
+      "C#": { icone: "csharp" },
+      Go: { icone: "go" },
+      Kotlin: { icone: "kotlin" },
+      Swift: { icone: "swift" },
     };
 
-    repositorios.forEach(repositorio => {
-      const linguagemExibir = repositorio.language || 'GitHub';
-      const config = linguagens[repositorio.language] || { icone: 'github' };
+    repositorios.forEach((repositorio) => {
+      const linguagemExibir = repositorio.language || "GitHub";
+      const config = linguagens[repositorio.language] || { icone: "github" };
       const urlIcone = `./assets/icons/languages/${config.icone}.svg`;
 
       const nomeFormatado = repositorio.name
-        .replace(/[-_]/g, ' ')
-        .replace(/[^\-A-Za-z0-9\s]/g, '')
+        .replace(/[-_]/g, " ")
+        .replace(/[^\-A-Za-z0-9\s]/g, "")
         .toUpperCase();
 
       const descricao = repositorio.description
-        ? (repositorio.description.length > 100 ? repositorio.description.substring(0, 97) + '...' : repositorio.description)
-        : 'Projeto desenvolvido no GitHub';
+        ? repositorio.description.length > 100
+          ? repositorio.description.substring(0, 97) + "..."
+          : repositorio.description
+        : "Projeto desenvolvido no GitHub";
 
       // tags
-      const tags = repositorio.topics?.length > 0
-        ? repositorio.topics.slice(0, 3).map(topic => `<span class="tag">${topic}</span>`).join('')
-        : `<span class="tag">${linguagemExibir}</span>`;
+      const tags =
+        repositorio.topics?.length > 0
+          ? repositorio.topics
+              .slice(0, 3)
+              .map((topic) => `<span class="tag">${topic}</span>`)
+              .join("")
+          : `<span class="tag">${linguagemExibir}</span>`;
 
       // Botões de ação
       const botoesAcao = `
         <div class="project-buttons">
-          <a href="${repositorio.html_url}" target="_blank" class="botao botao-sm">
+          <a href="${
+            repositorio.html_url
+          }" target="_blank" class="botao botao-sm">
             GitHub
           </a>
-          ${repositorio.homepage ?
-            `<a href="${repositorio.homepage}" target="_blank" class="botao-outline botao-sm">
+          ${
+            repositorio.homepage
+              ? `<a href="${repositorio.homepage}" target="_blank" class="botao-outline botao-sm">
               Deploy
-            </a>` :
-            ''}
+            </a>`
+              : ""
+          }
         </div>
       `;
 
@@ -146,9 +151,8 @@ async function getProjectsGitHub() {
     });
 
     iniciarSwiper();
-
   } catch (error) {
-    console.error('Erro ao buscar repositórios:', error);
+    console.error("Erro ao buscar repositórios:", error);
   }
 }
 
@@ -157,108 +161,109 @@ getProjectsGitHub();
 
 // Função de inicialização do Carrossel - Swiper
 function iniciarSwiper() {
-    new Swiper('.projects-swiper', {
+  new Swiper(".projects-swiper", {
+    slidesPerView: 1,
+    slidesPerGroup: 1,
+    spaceBetween: 24,
+    centeredSlides: false,
+    loop: true,
+    watchOverflow: true,
+
+    breakpoints: {
+      0: {
         slidesPerView: 1,
         slidesPerGroup: 1,
-        spaceBetween: 24,
+        spaceBetween: 40,
         centeredSlides: false,
-        loop: true,
-        watchOverflow: true,
+      },
+      769: {
+        slidesPerView: 2,
+        slidesPerGroup: 2,
+        spaceBetween: 40,
+        centeredSlides: false,
+      },
+      1025: {
+        slidesPerView: 3,
+        slidesPerGroup: 3,
+        spaceBetween: 54,
+        centeredSlides: false,
+      },
+    },
 
-        breakpoints: {
-            0: {
-                slidesPerView: 1,
-                slidesPerGroup: 1,
-                spaceBetween: 40,
-                centeredSlides: false,
-            },
-            769: {
-                slidesPerView: 2,
-                slidesPerGroup: 2,
-                spaceBetween: 40,
-                centeredSlides: false,
-            },
-            1025: {
-                slidesPerView: 3,
-                slidesPerGroup: 3,
-                spaceBetween: 54,
-                centeredSlides: false,
-            },
-        },
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
 
-        navigation: {
-            nextEl: '.swiper-button-next',
-            prevEl: '.swiper-button-prev',
-        },
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+      dynamicBullets: true,
+    },
 
-        pagination: {
-            el: '.swiper-pagination',
-            clickable: true,
-            dynamicBullets: true,
-        },
+    autoplay: {
+      delay: 5000,
+      pauseOnMouseEnter: true,
+      disableOnInteraction: false,
+    },
 
-        autoplay: {
-            delay: 5000,
-            pauseOnMouseEnter: true,
-            disableOnInteraction: false,
-        },
-
-        grabCursor: true,
-        slidesOffsetBefore: 0,
-        slideOffsetAfter: 0,
-    });
+    grabCursor: true,
+    slidesOffsetBefore: 0,
+    slideOffsetAfter: 0,
+  });
 }
 
 // Função de Validação do Formulário
-formulario.addEventListener('submit', function(event) {
-    event.preventDefault();
+formulario.addEventListener("submit", function (event) {
+  event.preventDefault();
 
-    document.querySelectorAll('form span')
-        .forEach(span => span.innerHTML = '');
+  document
+    .querySelectorAll("form span")
+    .forEach((span) => (span.innerHTML = ""));
 
-    let isValid = true;
+  let isValid = true;
 
-    const nome = document.querySelector('#nome');
-    const erroNome = document.querySelector('#erro-nome');
+  const nome = document.querySelector("#nome");
+  const erroNome = document.querySelector("#erro-nome");
 
-    if (nome.value.trim().length < 3) {
-        erroNome.innerHTML = 'O Nome deve ter no mínimo 3 caracteres.';
-        if (isValid) nome.focus();
-        isValid = false;
-    }
+  if (nome.value.trim().length < 3) {
+    erroNome.innerHTML = "O Nome deve ter no mínimo 3 caracteres.";
+    if (isValid) nome.focus();
+    isValid = false;
+  }
 
-    const email = document.querySelector('#email');
-    const erroEmail = document.querySelector('#erro-email');
+  const email = document.querySelector("#email");
+  const erroEmail = document.querySelector("#erro-email");
 
-    if (!email.value.trim().match(emailRegex)) {
-        erroEmail.innerHTML = 'Digite um e-mail válido.';
-        if (isValid) email.focus();
-        isValid = false;
-    }
+  if (!email.value.trim().match(emailRegex)) {
+    erroEmail.innerHTML = "Digite um e-mail válido.";
+    if (isValid) email.focus();
+    isValid = false;
+  }
 
-    const assunto = document.querySelector('#assunto');
-    const erroAssunto = document.querySelector('#erro-assunto');
+  const assunto = document.querySelector("#assunto");
+  const erroAssunto = document.querySelector("#erro-assunto");
 
-    if (assunto.value.trim().length < 5) {
-        erroAssunto.innerHTML = 'O Assunto deve ter no mínimo 5 caracteres.';
-        if (isValid) assunto.focus();
-        isValid = false;
-    }
+  if (assunto.value.trim().length < 5) {
+    erroAssunto.innerHTML = "O Assunto deve ter no mínimo 5 caracteres.";
+    if (isValid) assunto.focus();
+    isValid = false;
+  }
 
-    const mensagem = document.querySelector('#mensagem');
-    const erroMensagem = document.querySelector('#erro-mensagem');
+  const mensagem = document.querySelector("#mensagem");
+  const erroMensagem = document.querySelector("#erro-mensagem");
 
-    if (mensagem.value.trim().length === 0) {
-        erroMensagem.innerHTML = 'A mensagem não pode ser vazia.';
-        if (isValid) mensagem.focus();
-        isValid = false;
-    }
+  if (mensagem.value.trim().length === 0) {
+    erroMensagem.innerHTML = "A mensagem não pode ser vazia.";
+    if (isValid) mensagem.focus();
+    isValid = false;
+  }
 
-    if (isValid) {
-        const submitButton = formulario.querySelector('button[type="submit"]');
-        submitButton.disabled = true;
-        submitButton.textContent = 'Enviando...';
+  if (isValid) {
+    const submitButton = formulario.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    submitButton.textContent = "Enviando...";
 
-        formulario.submit();
-    }
+    formulario.submit();
+  }
 });
